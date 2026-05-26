@@ -2,7 +2,7 @@ resource "docker_container" "docker_container" {
 
     for_each = var.containers_kind
     name = each.key
-    image = images.images[each.key].image_id
+    image = docker_image.images[each.key].image_id
     
     
     ports {

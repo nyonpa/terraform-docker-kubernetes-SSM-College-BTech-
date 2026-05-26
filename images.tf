@@ -1,4 +1,4 @@
-resource "docker_image" "nginx" {
-    name = "nginx:latest"
-  
+resource "docker_image" "images" {
+    for_each = var.containers_kind
+    name = each.value.image
 }
